@@ -1,0 +1,800 @@
+/* ==========================================================================
+   System Design Hub — Modern Technical Docs Design System
+   Inspired by Mintlify, Tailwind Docs & Shadcn/ui
+   Architecture: Primitive -> Semantic -> Component
+   ========================================================================== */
+
+/* ---------- 1. PRIMITIVE TOKENS ---------- */
+:root {
+  /* Neutrals — Slate */
+  --p-slate-50:  #f8fafc;
+  --p-slate-100: #f1f5f9;
+  --p-slate-200: #e2e8f0;
+  --p-slate-300: #cbd5e1;
+  --p-slate-400: #94a3b8;
+  --p-slate-600: #475569;
+  --p-slate-800: #1e293b;
+  --p-slate-900: #111827;
+  --p-slate-950: #0b0f19;
+  --p-ink-900:   #0f172a;
+  --p-white:     #ffffff;
+
+  /* Brand — Cobalt Blue */
+  --p-blue-600: #2563eb;
+  --p-blue-700: #1d4ed8;
+  --p-blue-500: #3b82f6;
+  --p-blue-400: #60a5fa;
+  --p-blue-300: #93c5fd;
+  --p-blue-50:  #eff6ff;
+
+  /* Semantic Status & Highlights */
+  --p-emerald-700: #047857;
+  --p-emerald-300: #6ee7b7;
+  --p-emerald-50:  #ecfdf5;
+
+  --p-amber-700: #b45309;
+  --p-amber-300: #fcd34d;
+  --p-amber-50:  #fffbeb;
+
+  --p-red-700: #b91c1c;
+  --p-red-300: #fca5a5;
+  --p-red-50:  #fef2f2;
+
+  /* Radius (Shadcn/ui crisp scale) */
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 10px;
+  --r-xl: 12px;
+  --r-2xl: 12px;
+  --r-3xl: 14px;
+  --r-pill: 9999px;
+
+  /* Minimal elevation — prefer 1px hairlines over heavy shadows */
+  --elev-0: none;
+  --elev-1: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --elev-2: 0 2px 8px rgba(15, 23, 42, 0.06);
+
+  /* Layout metrics */
+  --header-h: 60px;
+}
+
+/* ---------- 2. SEMANTIC TOKENS ---------- */
+:root {
+  --bg-canvas:      var(--p-slate-50);
+  --bg-surface:     var(--p-white);
+  --bg-subtle:      var(--p-slate-100);
+  --bg-panel:       var(--p-ink-900);
+
+  --fg-default:     var(--p-ink-900);
+  --fg-muted:       var(--p-slate-600);
+  --fg-faint:       var(--p-slate-400);
+  --fg-panel:       var(--p-slate-50);
+  --fg-panel-muted: var(--p-slate-300);
+
+  --brand-primary:  var(--p-blue-600);
+  --action:         var(--p-blue-600);
+  --action-hover:   var(--p-blue-700);
+  --action-fg:      var(--p-white);
+  --action-tint:    var(--p-blue-50);
+
+  --border-subtle:  var(--p-slate-200);
+  --border-strong:  var(--p-slate-300);
+  --focus-ring:     0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--action);
+  --dot-color:      rgba(148, 163, 184, 0.35);
+
+  /* Semantic Highlights */
+  --hl-concept-bg:   var(--p-blue-50);
+  --hl-concept-text: var(--p-blue-700);
+  --hl-good-bg:      var(--p-emerald-50);
+  --hl-good-text:    var(--p-emerald-700);
+  --hl-warn-bg:      var(--p-amber-50);
+  --hl-warn-text:    var(--p-amber-700);
+  --hl-trap-bg:      var(--p-red-50);
+  --hl-trap-text:    var(--p-red-700);
+
+  /* Bridge legacy app.css aliases */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --ink:        var(--fg-default);
+  --ink-soft:   var(--fg-muted);
+  --ink-faint:  var(--fg-faint);
+  --paper:      var(--bg-canvas);
+  --paper-2:    var(--bg-subtle);
+  --white:      var(--bg-surface);
+  --bg:         var(--bg-canvas);
+  --fg:         var(--fg-default);
+  --muted:      var(--fg-muted);
+  --accent:     var(--action);
+  --on-accent:  var(--action-fg);
+
+  --line:        var(--border-strong);
+  --line-soft:   var(--border-subtle);
+  --line-softer: var(--border-subtle);
+
+  --blue:        var(--action);
+  --blue-hover:  var(--action-hover);
+  --blue-soft:   var(--hl-concept-bg);
+  --blue-wash:   var(--hl-concept-bg);
+  --yellow:      var(--bg-subtle);
+  --yellow-soft: var(--hl-warn-bg);
+  --yellow-deep: var(--border-strong);
+  --green:       var(--hl-good-text);
+  --green-soft:  var(--hl-good-bg);
+  --orange:      var(--hl-warn-text);
+  --orange-soft: var(--hl-warn-bg);
+  --red:         var(--hl-trap-text);
+  --red-soft:    var(--hl-trap-bg);
+  --purple:      var(--action);
+  --purple-soft: var(--hl-concept-bg);
+
+  --sh-1: var(--elev-0);
+  --sh-2: var(--elev-0);
+  --sh-3: var(--elev-1);
+  --sh-4: var(--elev-1);
+  --sh-5: var(--elev-2);
+  --sh-6: var(--elev-2);
+  --sh-8: var(--elev-2);
+
+  /* HeroArt SVG tokens */
+  --art-surface:    var(--bg-surface);
+  --art-line:       var(--border-strong);
+  --art-ink:        var(--fg-default);
+  --art-accent:     var(--bg-subtle);
+  --art-accent-ink: var(--fg-default);
+  --art-faint:      var(--fg-muted);
+}
+
+[data-theme="dark"] {
+  --bg-canvas:      var(--p-slate-950);
+  --bg-surface:     var(--p-slate-900);
+  --bg-subtle:      var(--p-slate-800);
+  --bg-panel:       var(--p-slate-900);
+
+  --fg-default:     var(--p-slate-100);
+  --fg-muted:       var(--p-slate-400);
+  --fg-faint:       var(--p-slate-400);
+  --fg-panel:       var(--p-slate-100);
+  --fg-panel-muted: var(--p-slate-400);
+
+  /* Dark CTA: #3b82f6 with dark ink #0f172a (4.85:1 AA) */
+  --brand-primary:  var(--p-blue-500);
+  --action:         var(--p-blue-500);
+  --action-hover:   var(--p-blue-400);
+  --action-fg:      var(--p-ink-900);
+  --action-tint:    rgba(59, 130, 246, 0.15);
+
+  --border-subtle:  var(--p-slate-800);
+  --border-strong:  rgba(148, 163, 184, 0.28);
+  --dot-color:      rgba(148, 163, 184, 0.14);
+
+  --hl-concept-bg:   rgba(59, 130, 246, 0.15);
+  --hl-concept-text: var(--p-blue-300);
+  --hl-good-bg:      rgba(16, 185, 129, 0.15);
+  --hl-good-text:    var(--p-emerald-300);
+  --hl-warn-bg:      rgba(245, 158, 11, 0.15);
+  --hl-warn-text:    var(--p-amber-300);
+  --hl-trap-bg:      rgba(239, 68, 68, 0.15);
+  --hl-trap-text:    var(--p-red-300);
+
+  --elev-1: none;
+  --elev-2: none;
+}
+
+/* ---------- 3. TYPOGRAPHY & READABILITY ---------- */
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  scroll-margin-top: 80px;
+}
+h3 { font-weight: 600; }
+
+.section-eyebrow,
+.sb-title,
+.sidebar-head,
+.stat-label,
+.mod-num,
+.footer-col h4 {
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+.stat-num,
+.nav-count,
+.mod-num,
+.card-ico,
+.tc-num,
+table td,
+table th {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 4. HEADER (60px sticky frosted glass) ---------- */
+:root {
+  --header-bg: color-mix(in srgb, var(--bg-canvas) 86%, transparent);
+}
+
+.site-header,
+[data-theme="dark"] .site-header {
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand-mark {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  box-shadow: none;
+}
+.brand-mark svg { stroke: var(--fg-panel); }
+
+.nav-link {
+  border-width: 1px;
+  font-weight: 500;
+}
+.nav-link:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-subtle);
+  box-shadow: none;
+}
+.nav-link.is-active,
+[data-theme="dark"] .nav-link.is-active {
+  background: var(--action-tint);
+  color: var(--hl-concept-text);
+  border-color: var(--border-subtle);
+  box-shadow: none;
+}
+
+.icon-btn {
+  border: 1px solid var(--border-subtle);
+  box-shadow: none;
+}
+.icon-btn:hover,
+[data-theme="dark"] .icon-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--fg-default);
+  border-color: var(--brand-primary);
+  transform: none;
+  box-shadow: none;
+}
+[data-theme="dark"] .icon-btn:hover svg { stroke: var(--fg-default); }
+
+/* ---------- 5. HERO & HOME LAYOUT ---------- */
+.hero {
+  padding-block: 64px 72px;
+}
+@media (min-width: 1024px) {
+  .hero { padding-block: 76px 80px; }
+}
+
+.mark,
+[data-theme="dark"] .mark {
+  background: transparent;
+  color: var(--brand-primary);
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+  transform: none;
+}
+
+.hero .stats {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  box-shadow: none;
+  padding: 14px 8px;
+  gap: 0;
+}
+.hero .stat {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 4px 12px;
+}
+@media (min-width: 640px) {
+  .hero .stat + .stat {
+    border-left: 1px solid var(--border-subtle);
+  }
+}
+
+.module-grid { gap: 18px; }
+
+/* HeroArt SVG */
+.hero-art {
+  --orange-soft: var(--bg-subtle);
+  --red-soft: var(--hl-concept-bg);
+  --art-line: var(--border-strong);
+}
+.hero-art rect { stroke-width: 1.5; }
+
+/* ---------- 6. DOCS 3-COLUMN LAYOUT & EXERCISES FOCUS MODE ---------- */
+@media (min-width: 1280px) {
+  .doc-shell {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 36px;
+  }
+  .topic-body {
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 28px;
+  }
+}
+
+/* Focus Mode for /exercises/* (and single-column ADR reading) */
+.doc-single {
+  max-width: 860px;
+  margin-inline: auto;
+}
+.doc-single .doc-shell {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Framed white reading surface for topic hero & lesson body */
+.doc-main .module-hero,
+[data-theme="dark"] .doc-main .module-hero {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  box-shadow: none;
+  padding: 24px 28px;
+  margin-bottom: var(--s-5);
+}
+.doc-main .lesson,
+[data-theme="dark"] .doc-main .lesson {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  box-shadow: none;
+  padding: 28px 32px;
+  max-width: none;
+  width: 100%;
+}
+@media (max-width: 639px) {
+  .doc-main .module-hero,
+  [data-theme="dark"] .doc-main .module-hero,
+  .doc-main .lesson,
+  [data-theme="dark"] .doc-main .lesson {
+    padding: 20px;
+  }
+}
+.doc-single .doc-main .lesson {
+  max-width: 860px;
+}
+.doc-main .lesson p {
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+  max-width: 720px;
+}
+.doc-main .lesson li {
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 720px;
+}
+
+/* Sidebar & Right TOC */
+.sidebar,
+[data-theme="dark"] .sidebar,
+.toc,
+[data-theme="dark"] .toc {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  box-shadow: none;
+}
+
+/* ---------- 7. SHADCN/UI COMPONENTS ---------- */
+
+/* Buttons */
+.btn {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  box-shadow: none;
+  font-weight: 500;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.btn:hover {
+  transform: none;
+  border-color: var(--brand-primary);
+  box-shadow: none;
+}
+.btn:active {
+  transform: scale(0.985);
+  box-shadow: none;
+}
+/* Primary CTA — Calm Slate Ink (Shadcn/ui & Vercel Docs craft, easy on the eyes) */
+.btn-primary {
+  position: relative;
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  color: #f8fafc;
+  border: 1px solid #0f172a;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 1px 2px rgba(15, 23, 42, 0.12);
+  transition:
+    background .16s ease,
+    border-color .16s ease,
+    box-shadow .16s ease,
+    transform .14s cubic-bezier(.2, .8, .2, 1);
+}
+.btn-primary:hover {
+  background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+  color: #ffffff;
+  border-color: #1e293b;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 4px 12px -2px rgba(15, 23, 42, 0.18);
+}
+.btn-primary:active {
+  transform: translateY(0) scale(0.985);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.24);
+}
+.btn-primary .btn-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-left: 2px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 13px;
+  transition: transform .16s cubic-bezier(.2, .8, .2, 1), background .16s ease;
+}
+.btn-primary:hover .btn-ico {
+  transform: translateX(3px);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .btn-primary {
+  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 1px 2px rgba(0, 0, 0, 0.3);
+}
+[data-theme="dark"] .btn-primary:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  color: #0f172a;
+  border-color: #e2e8f0;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 4px 14px -2px rgba(0, 0, 0, 0.45);
+}
+[data-theme="dark"] .btn-primary .btn-ico {
+  background: rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+}
+[data-theme="dark"] .btn-primary:hover .btn-ico {
+  background: rgba(15, 23, 42, 0.14);
+}
+.btn-secondary,
+[data-theme="dark"] .btn-secondary {
+  background: var(--bg-surface);
+  color: var(--fg-default);
+}
+.btn-secondary:hover,
+[data-theme="dark"] .btn-secondary:hover {
+  background: var(--bg-subtle);
+  color: var(--fg-default);
+}
+[data-theme="dark"] .btn:not(.btn-primary):not(.btn-ghost) {
+  background: var(--bg-surface);
+  color: var(--fg-default);
+}
+.btn-ghost,
+[data-theme="dark"] .btn-ghost {
+  background: transparent;
+  color: var(--fg-default);
+  border-color: var(--border-strong);
+  box-shadow: none;
+}
+.btn-ghost:hover,
+[data-theme="dark"] .btn-ghost:hover {
+  background: var(--bg-subtle);
+  color: var(--fg-default);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible,
+.icon-btn:focus-visible,
+.mod-card:focus-visible,
+.card-link:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Cards — 10px radius, 1px hairline, border-color hover only (Shadcn/ui) */
+.mod-card,
+.card,
+.kw-card,
+.quiz,
+.pager a,
+.topic-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  box-shadow: none;
+  transition: border-color .15s ease, background .15s ease;
+}
+.mod-card:hover,
+.card-link:hover,
+.kw-card:hover,
+.pager a:hover,
+.topic-card:hover {
+  transform: none;
+  border-color: var(--brand-primary);
+  box-shadow: none;
+}
+.mod-card:hover .mod-arrow {
+  background: var(--action);
+  color: var(--action-fg);
+  border-color: transparent;
+  transform: translateX(2px);
+}
+
+/* Badges & Chips (12px, 500, 2px 8px, mono for numbers/level) */
+.badge,
+.brand-badge,
+[data-theme="dark"] .brand-badge,
+.badge-yellow,
+[data-theme="dark"] .badge-yellow,
+.chip {
+  background: var(--bg-subtle);
+  color: var(--fg-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-sm);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 8px;
+  box-shadow: none;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+.badge-blue,
+[data-theme="dark"] .badge-blue,
+.chip-blue,
+.chip-yellow,
+.chip-green,
+[data-theme="dark"] .chip-blue,
+[data-theme="dark"] .chip-yellow,
+[data-theme="dark"] .chip-green {
+  background: var(--hl-concept-bg);
+  color: var(--hl-concept-text);
+  border-color: var(--border-subtle);
+}
+.badge-num,
+.mod-num,
+.chip-mono {
+  font-family: var(--font-mono);
+}
+
+/* Callout Boxes — subtle tinted surface + 3px left accent border */
+.callout {
+  border: 1px solid var(--border-subtle);
+  border-left-width: 3px;
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+  box-shadow: none;
+}
+.callout-info {
+  background: var(--hl-concept-bg);
+  border-left-color: var(--hl-concept-text);
+}
+.callout-tip {
+  background: var(--hl-good-bg);
+  border-left-color: var(--hl-good-text);
+}
+.callout-warn {
+  background: var(--hl-warn-bg);
+  border-left-color: var(--hl-warn-text);
+}
+.callout-danger {
+  background: var(--hl-trap-bg);
+  border-left-color: var(--hl-trap-text);
+}
+.callout-note {
+  background: var(--bg-subtle);
+  border-left-color: var(--border-strong);
+}
+.callout-ico {
+  border: 1px solid var(--border-subtle);
+  box-shadow: none;
+}
+
+/* Diagram Container — 12px radius, 20px padding, technical dot grid + Dark Mode SVG legibility */
+.diagram,
+[data-theme="dark"] .diagram {
+  background-color: var(--bg-surface);
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-xl);
+  padding: 20px;
+  box-shadow: none;
+  overflow-x: auto;
+}
+.diagram-cap,
+.diagram figcaption {
+  text-align: center;
+  font-size: 13px;
+  color: var(--fg-muted);
+  margin-top: 12px;
+}
+/* Ensure all 51 light-authored inline SVG diagrams remain sharp & readable in Dark Mode */
+[data-theme="dark"] .diagram svg {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+
+/* Tables — horizontal scroll container, subtle header, no heavy vertical borders */
+.table-wrap,
+[data-theme="dark"] .table-wrap {
+  overflow-x: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  box-shadow: none;
+}
+table { border-collapse: collapse; }
+thead,
+[data-theme="dark"] thead {
+  background: var(--bg-subtle);
+}
+th, td,
+[data-theme="dark"] th,
+[data-theme="dark"] td {
+  border-left: none;
+  border-right: none;
+  border-bottom: 1px solid var(--border-subtle);
+}
+tbody tr:last-child td { border-bottom: none; }
+
+/* Code blocks */
+.codeblock,
+[data-theme="dark"] .codeblock {
+  background: #0f172a;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  box-shadow: none;
+}
+
+/* Module & Method Icon Tiles */
+.mod-icon,
+.sb-num,
+.card-ico,
+.card-ico.bg-yellow,
+.card-ico.bg-blue,
+.card-ico.bg-green,
+.card-ico.bg-purple,
+.card-ico.bg-orange,
+.card-ico.bg-red,
+[data-theme="dark"] .card-ico,
+[data-theme="dark"] .ref-card .card-ico {
+  background: var(--bg-subtle) !important;
+  color: var(--hl-concept-text) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: none !important;
+}
+.mod-icon svg,
+.sb-num svg,
+.card-ico svg {
+  stroke: var(--hl-concept-text) !important;
+}
+
+/* Semantic Highlights (.kw) */
+.kw,
+[data-theme="dark"] .kw {
+  background: var(--hl-concept-bg);
+  color: var(--hl-concept-text);
+  border: 1px solid var(--border-subtle);
+  font-weight: 600;
+}
+.kw-y,
+[data-theme="dark"] .kw-y {
+  background: var(--hl-warn-bg);
+  color: var(--hl-warn-text);
+  border-color: var(--border-subtle);
+}
+.kw-g,
+[data-theme="dark"] .kw-g {
+  background: var(--hl-good-bg);
+  color: var(--hl-good-text);
+  border-color: var(--border-subtle);
+}
+.kw-r,
+[data-theme="dark"] .kw-r {
+  background: var(--hl-trap-bg);
+  color: var(--hl-trap-text);
+  border-color: var(--border-subtle);
+}
+.kw-p,
+[data-theme="dark"] .kw-p {
+  background: var(--hl-concept-bg);
+  color: var(--hl-concept-text);
+  border-color: var(--border-subtle);
+}
+
+/* Fix checkmark alignment in .list-check */
+.list-check > li {
+  position: relative;
+  padding-left: 20px !important;
+}
+.list-check > li::before {
+  position: absolute;
+  left: 0;
+  color: var(--hl-concept-text);
+}
+
+/* Filter buttons (/modules/) */
+.filter-btn,
+[data-theme="dark"] .filter-btn {
+  background: var(--bg-surface);
+  color: var(--fg-default);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-pill);
+  box-shadow: none;
+}
+.filter-btn:hover,
+[data-theme="dark"] .filter-btn:hover {
+  background: var(--bg-subtle);
+  border-color: var(--brand-primary);
+  transform: none;
+  box-shadow: none;
+}
+.filter-btn.is-active {
+  background: #0f172a;
+  color: #f8fafc;
+  border-color: #0f172a;
+}
+[data-theme="dark"] .filter-btn.is-active {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #e2e8f0;
+}
+
+/* Dark-mode legacy --on-accent fixes */
+[data-theme="dark"] .tc-num,
+[data-theme="dark"] .nav-count,
+[data-theme="dark"] .lesson h2 .num,
+[data-theme="dark"] .list-num > li::before,
+[data-theme="dark"] .tl-now,
+[data-theme="dark"] .callout-tip .callout-ico {
+  background: var(--hl-concept-bg);
+  color: var(--hl-concept-text);
+  border-color: var(--border-subtle);
+}
+[data-theme="dark"] .nav-count svg { stroke: var(--hl-concept-text); }
+[data-theme="dark"] .chip:hover,
+[data-theme="dark"] .section-link:hover,
+[data-theme="dark"] .btn-yellow {
+  background: var(--bg-subtle);
+  color: var(--fg-default);
+  border-color: var(--brand-primary);
+}
+[data-theme="dark"] .cta-box {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+[data-theme="dark"] .cta-text { color: var(--fg-muted); }
+[data-theme="dark"] .card-mono {
+  background: var(--hl-concept-bg);
+  color: var(--hl-concept-text);
+}
+[data-theme="dark"] .search-hit.is-active,
+[data-theme="dark"] .search-hit:hover {
+  background: var(--action-tint);
+  border-color: var(--action);
+}
+
+/* Selection */
+::selection {
+  background: var(--action);
+  color: var(--action-fg);
+}

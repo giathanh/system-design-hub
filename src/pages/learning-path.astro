@@ -1,0 +1,301 @@
+---
+// Study plans: 3 tracks (18-week beginner, 12-week interview, 2-week crash).
+// Per-step counts are read from real content so they never drift.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getModulesWithTopics, moduleExtras } from '../lib/content.js';
+import { SITE_STATS } from '../data/stats.js';
+
+const groups = await getModulesWithTopics();
+const stat = (id: number) => {
+  const g = groups.find((x) => x.meta.id === id);
+  const extras = moduleExtras(id);
+  return {
+    topics: g?.topics.length ?? 0,
+    keywords: extras.keywords.length,
+    quiz: extras.quiz.length,
+  };
+};
+
+const B = import.meta.env.BASE_URL;
+
+const tracks = [
+  {
+    id: 'beginner',
+    label: `Người mới (${SITE_STATS.weeks} tuần)`,
+    summary: `Học đủ Module 0 → 7 (6–8 giờ/tuần). Phù hợp khi bạn cần xây nền tảng mạng, database và hệ thống phân tán từ đầu.`,
+    steps: [
+      {
+        week: 'Tuần 1–2',
+        modules: [0],
+        title: 'Nền tảng — Module 0',
+        desc: 'Mạng (OSI, TCP/IP, DNS, TLS), tiến trình và luồng, ACID, index, CAP. Đây là module hay bị bỏ qua nhất và cũng là module khiến nhiều người trượt phỏng vấn — vì họ không giải thích được <em>tại sao</em> một thiết kế hoạt động.',
+        chips: [`${stat(0).topics} chủ đề`, `${stat(0).keywords} từ khoá highlight`, `${stat(0).quiz} câu hỏi`],
+        task: '<strong>Bài tập:</strong> Vẽ lại sơ đồ OSI vs TCP/IP từ trí nhớ. Giải thích bằng lời (không nhìn tài liệu) quá trình gõ một URL đến khi thấy trang.',
+      },
+      {
+        week: 'Tuần 3–4',
+        modules: [1],
+        title: 'Phương pháp — Module 1',
+        desc: 'Khung 4 bước, cách hỏi yêu cầu, ước lượng back-of-envelope, đọc chỉ số độ trễ. Hai tuần này không dạy công nghệ mới — nó dạy <strong>cách suy nghĩ</strong>, và nó ảnh hưởng đến mọi tuần sau.',
+        chips: [`${stat(1).topics} chủ đề`, `${stat(1).quiz} câu hỏi`],
+        task: '<strong>Bài tập:</strong> Ước lượng 3 hệ thống bạn dùng hằng ngày (ví dụ Zalo, Shopee, YouTube) — QPS, storage/năm, bandwidth. Viết ra giấy, không dùng máy tính.',
+      },
+      {
+        week: 'Tuần 5–6',
+        modules: [2],
+        title: 'Building blocks — Module 2',
+        desc: 'Load balancer, cache, rate limiter, message queue, CDN, search index, unique ID. Đây là bộ đồ nghề — mỗi dụng cụ gắn với một vấn đề cụ thể.',
+        chips: [`${stat(2).topics} chủ đề`, `${stat(2).quiz} câu hỏi`],
+        task: '<strong>Bài tập:</strong> Với mỗi building block, viết 2 dòng: "vấn đề nó giải quyết" và "khi nào KHÔNG nên dùng". Phần thứ hai quan trọng hơn.',
+      },
+      {
+        week: 'Tuần 7–8',
+        modules: [3],
+        title: 'Dữ liệu & lưu trữ — Module 3',
+        desc: 'B+ tree vs LSM tree, index, replication, quorum, sharding, CDC. Module này giải thích <em>tại sao</em> các hệ thống bạn dùng có hành vi như vậy — kể cả những hành vi gây khó chịu như replication lag.',
+        chips: [`${stat(3).topics} chủ đề`, `${stat(3).quiz} câu hỏi`],
+        task: '<strong>Bài tập:</strong> Với một bảng 500 triệu dòng, thiết kế index cho 3 query khác nhau và giải thích cái nào dùng được index, cái nào full scan.',
+      },
+      {
+        week: 'Cuối tuần 8 — mốc kiểm tra 1',
+        modules: [0, 1, 2, 3],
+        title: 'Tự làm bài đầu tiên (45 phút, bấm giờ)',
+        desc: 'Chưa học Module 4–7. Đây là lúc kiểm tra xem 8 tuần vừa rồi có vào đầu chưa: chọn một bài trong Module 5 (URL shortener), tự làm trong 45 phút, ghi âm lại.',
+        chips: ['Mốc kiểm tra', '45 phút'],
+        mark: true,
+        task: '<strong>Tự đánh giá:</strong> Nghe lại bản ghi. Có nêu con số không? Có nói trade-off không? Có nói failure mode không? Nếu thiếu 2 trong 3, quay lại ôn Module 1 và 2.',
+      },
+      {
+        week: 'Tuần 9–10',
+        modules: [4],
+        title: 'Hệ thống phân tán — Module 4',
+        desc: 'CAP/PACELC, Raft, 2PC vs Saga, circuit breaker, idempotency, distributed lock, observability, zero trust. Module khó nhất về mặt khái niệm — dành đủ thời gian.',
+        chips: [`${stat(4).topics} chủ đề`, `${stat(4).quiz} câu hỏi`],
+        task: '<strong>Bài tập:</strong> Giải thích trong 2 phút: "Vì sao exactly-once delivery bất khả thi nhưng exactly-once processing làm được?" Ghi âm, nghe lại.',
+      },
+      {
+        week: 'Tuần 11–14',
+        modules: [5],
+        title: 'Bài toán kinh điển — Module 5',
+        desc: 'URL shortener, rate limiter, KV store, news feed, chat, search, video, file storage, payment ledger, geo. Làm kỹ 10 bài trọng tâm tốt hơn làm qua loa 20 bài.',
+        chips: [`${stat(5).topics} chủ đề`, `${stat(5).quiz} câu hỏi`],
+        task: '<strong>Bài tập:</strong> Mỗi tuần 2–3 bài, 45 phút, bấm giờ. Ghi âm. Không xem đáp án trước khi hết giờ.',
+      },
+      {
+        week: 'Tuần 15–16',
+        modules: [6],
+        title: 'Cloud & kiến trúc hiện đại — Module 6',
+        desc: 'Microservices, Kubernetes, service mesh, SRE & SLO, multi-region và tối ưu chi phí hạ tầng trên cloud.',
+        chips: [`${stat(6).topics} chủ đề`, `${stat(6).quiz} câu hỏi`],
+        task: '<strong>Bài tập:</strong> Chọn 2 bài khó nhất ở Module 5 (payment, news feed) và trình bày thêm phần triển khai multi-region + ước lượng chi phí.',
+      },
+      {
+        week: 'Tuần 17–18 — mốc kiểm tra 2',
+        modules: [0, 1, 2, 3, 4, 5, 6, 7],
+        title: 'Luyện phỏng vấn & Module 7',
+        desc: 'Hai tuần cuối là huấn luyện trình bày: khung 45 phút, nói trade-off, xử lý phản biện, checklist trước khi kết thúc. Làm 2–3 buổi mock với người thật.',
+        chips: ['Mốc kiểm tra', `${stat(7).topics} chủ đề`, '3 mock'],
+        mark: true,
+        task: '<strong>Bài tập:</strong> Mock với người chuyên ngắt mỗi 2 phút và hỏi "tại sao không dùng cách khác?". Chịu được 3 buổi là bạn sẵn sàng.',
+      },
+    ],
+  },
+  {
+    id: 'interview',
+    label: 'Ôn phỏng vấn (12 tuần)',
+    summary: 'Bỏ qua Module 0 & 6, tập trung Module 1–5 và 7. Dành cho kỹ sư đã có nền tảng backend/DB và muốn chuẩn bị phỏng vấn System Design bài bản.',
+    steps: [
+      {
+        week: 'Tuần 1–2',
+        modules: [1],
+        title: 'Phương pháp — Module 1',
+        desc: 'Chuẩn hoá khung trả lời 4 bước, cách chốt NFR và ước lượng back-of-envelope nhanh gọn trong 5 phút đầu buổi phỏng vấn.',
+        chips: [`${stat(1).topics} chủ đề`, `${stat(1).quiz} câu hỏi`],
+        task: '<strong>Bài tập:</strong> Ước lượng QPS, storage và bandwidth cho 3 hệ thống quen thuộc trong dưới 5 phút mỗi hệ thống.',
+      },
+      {
+        week: 'Tuần 3–4',
+        modules: [2],
+        title: 'Building blocks — Module 2',
+        desc: 'Load balancer, cache strategies, rate limiter, message queue, CDN, search index, unique ID — ôn sâu trade-off và failure mode.',
+        chips: [`${stat(2).topics} chủ đề`, `${stat(2).quiz} câu hỏi`],
+        task: '<strong>Bài tập:</strong> Với mỗi building block, viết ngắn gọn khi nào dùng và điểm nghẽn thường gặp (cache stampede, hot key, backpressure).',
+      },
+      {
+        week: 'Tuần 5–6',
+        modules: [3],
+        title: 'Dữ liệu & lưu trữ — Module 3',
+        desc: 'B+ tree vs LSM tree, replication lag, quorum R+W>N, sharding key và CDC.',
+        chips: [`${stat(3).topics} chủ đề`, `${stat(3).quiz} câu hỏi`],
+        task: '<strong>Bài tập:</strong> Thiết kế chiến lược sharding cho hệ thống multi-tenant 500M bản ghi và xử lý hotspot.',
+      },
+      {
+        week: 'Cuối tuần 6 — mốc kiểm tra 1',
+        modules: [1, 2, 3],
+        title: 'Mock test giữa kỳ (45 phút)',
+        desc: 'Kiểm tra khả năng ghép building blocks và storage vào một đề hoàn chỉnh trước khi bước vào phần phân tán.',
+        chips: ['Mốc kiểm tra', '45 phút'],
+        mark: true,
+        task: '<strong>Tự đánh giá:</strong> Tự giải bài URL Shortener và Rate Limiter trong 45 phút, đối chiếu với đáp án chi tiết.',
+      },
+      {
+        week: 'Tuần 7–8',
+        modules: [4],
+        title: 'Hệ thống phân tán — Module 4',
+        desc: 'CAP/PACELC, Raft, 2PC vs Saga, idempotency, circuit breaker và observability.',
+        chips: [`${stat(4).topics} chủ đề`, `${stat(4).quiz} câu hỏi`],
+        task: '<strong>Bài tập:</strong> Trình bày cơ chế chống duplicate thanh toán bằng idempotency key + Saga compensation.',
+      },
+      {
+        week: 'Tuần 9–10',
+        modules: [5],
+        title: 'Bài toán kinh điển — Module 5',
+        desc: 'Tập trung 6–8 bài tần suất ra cao nhất: URL shortener, rate limiter, KV store, news feed, chat, search, payment ledger.',
+        chips: [`${stat(5).topics} chủ đề`, `${stat(5).quiz} câu hỏi`],
+        task: '<strong>Bài tập:</strong> Mỗi ngày 1 bài (45 phút bấm giờ), tập trung deep-dive vào bottleneck và scale 10x.',
+      },
+      {
+        week: 'Tuần 11–12 — mốc kiểm tra 2',
+        modules: [1, 2, 3, 4, 5, 7],
+        title: 'Luyện trình bày & Module 7',
+        desc: 'Hoàn thiện kỹ năng dẫn dắt buổi phỏng vấn, chủ động nêu trade-off và xử lý câu hỏi phản biện từ interviewer.',
+        chips: ['Mốc kiểm tra', `${stat(7).topics} chủ đề`, '3 mock'],
+        mark: true,
+        task: '<strong>Bài tập:</strong> Thực hiện 3 buổi mock interview liên tiếp với thời gian chuẩn 45 phút.',
+      },
+    ],
+  },
+  {
+    id: 'crash',
+    label: 'Ôn gấp (2 tuần)',
+    summary: `Module 1, 5, 7 và ${SITE_STATS.adrs} bản ADR. Tập trung tối đa vào khung trả lời, bài toán kinh điển, quyết định kiến trúc mẫu và phản xạ phỏng vấn.`,
+    steps: [
+      {
+        week: 'Tuần 1 · Ngày 1–3',
+        modules: [1],
+        title: 'Khung trả lời & ước lượng — Module 1',
+        desc: 'Nắm chắc khung 4 bước, cách chốt NFR và công thức back-of-envelope để không bị lạc hướng khi vào đề.',
+        chips: [`${stat(1).topics} chủ đề`, 'Ưu tiên cao'],
+        task: '<strong>Bài tập:</strong> Thuộc lòng khung 4 bước và bảng con số latency chuẩn (RAM, SSD, cross-AZ, cross-region).',
+      },
+      {
+        week: 'Tuần 1 · Ngày 4–7',
+        modules: [],
+        title: `Đọc nhanh ${SITE_STATS.adrs} bản ADR mẫu`,
+        desc: 'Học cách cân nhắc phương án và viết trade-off qua 6 quyết định kiến trúc thực tế: URL Shortener, Rate Limiter, Cache-Aside, Message Queue, DB Scaling, Microservices.',
+        chips: [`${SITE_STATS.adrs} bản ADR`, 'Trade-off thực tế'],
+        task: `<strong>Bài tập:</strong> Mở mục <a href="${B}/adr">ADR</a>, đọc bối cảnh của từng bản và tự chọn phương án trước khi xem phần quyết định.`,
+      },
+      {
+        week: 'Tuần 2 · Ngày 8–11',
+        modules: [5],
+        title: 'Bài toán kinh điển trọng tâm — Module 5',
+        desc: 'Chọn 5 bài cốt lõi nhất: URL shortener, rate limiter, KV store, news feed và chat. Nắm luồng đọc/ghi và điểm nghẽn chính.',
+        chips: ['5 bài cốt lõi', `${stat(5).topics} chủ đề`],
+        task: '<strong>Bài tập:</strong> Vẽ lại kiến trúc 5 bài trên giấy trong 20 phút/bài, chỉ rõ bottleneck và cách mở rộng.',
+      },
+      {
+        week: 'Tuần 2 · Ngày 12–14 — mốc kiểm tra',
+        modules: [1, 5, 7],
+        title: 'Phản xạ phỏng vấn & Module 7',
+        desc: 'Rà soát checklist 45 phút, luyện cách tự phản biện trade-off trước khi interviewer hỏi và làm 2 buổi mock gấp.',
+        chips: ['Mốc kiểm tra', `${stat(7).topics} chủ đề`, '2 mock'],
+        mark: true,
+        task: '<strong>Bài tập:</strong> Bấm giờ 45 phút tự nói to 2 đề bất kỳ trong <a href="' + B + '/exercises">Bài tập</a> và nghe lại.',
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Lộ trình học — System Design"
+  description="3 lộ trình học system design theo quỹ thời gian: Người mới (18 tuần), Ôn phỏng vấn (12 tuần) và Ôn gấp (2 tuần)."
+  active="path"
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={`${B}/`}>Trang chủ</a>
+        <span aria-hidden="true">/</span>
+        <span>Lộ trình</span>
+      </nav>
+      <h1 class="page-title">Lộ trình học</h1>
+      <p class="page-lead">
+        Chọn lộ trình khớp với nền tảng và thời gian hiện có: học đầy đủ 8 module trong {SITE_STATS.weeks} tuần,
+        ôn phỏng vấn trọng tâm trong 12 tuần, hoặc tổng ôn gấp trong 2 tuần.
+      </p>
+
+      <div class="chip-row mt-4">
+        <span class="chip chip-yellow">3 lộ trình</span>
+        <span class="chip">2–{SITE_STATS.weeks} tuần</span>
+        <span class="chip">{SITE_STATS.modules} module</span>
+        <span class="chip">{SITE_STATS.adrs} ADR</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-row" role="tablist" aria-label="Chọn lộ trình học">
+        {tracks.map((t, i) => (
+          <button
+            type="button"
+            role="tab"
+            class:list={['filter-btn', { 'is-active': i === 0 }]}
+            data-track-btn={t.id}
+            aria-selected={i === 0 ? 'true' : 'false'}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {tracks.map((t, i) => (
+        <div data-track-panel={t.id} hidden={i !== 0}>
+          <div class="callout callout-info mb-6">
+            <div class="callout-ico">i</div>
+            <div class="callout-body">
+              <div class="callout-title">{t.label}</div>
+              <p>{t.summary}</p>
+            </div>
+          </div>
+
+          <div class="timeline">
+            {t.steps.map((s) => (
+              <div class="tl-item" data-step-modules={s.modules.join(',')}>
+                <div class="tl-week">{s.week}</div>
+                <h3 class="tl-title">{s.title}</h3>
+                <p class="tl-desc" set:html={s.desc} />
+                <div class="tl-meta">
+                  {s.chips.map((c) => (
+                    <span class:list={['chip chip-mono', { 'chip-yellow': s.mark }]}>{c}</span>
+                  ))}
+                </div>
+                <p class="tl-task" set:html={s.task} />
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section-cta">
+    <div class="container">
+      <div class="cta-box">
+        <div class="cta-copy">
+          <h2 class="cta-title">Sẵn sàng bắt đầu?</h2>
+          <p class="cta-text">
+            Nếu học từ đầu, bắt đầu với Module 0. Nếu đã có nền và cần ôn nhanh, mở Module 1 hoặc
+            xem ngay 6 bản ADR mẫu.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" href={`${B}/modules/0`}>Bắt đầu Module 0 →</a>
+          <a class="btn btn-lg" href={`${B}/modules`}>Xem tất cả module</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

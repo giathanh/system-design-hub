@@ -1,0 +1,85 @@
+---
+// /references — official external references this course is built from, one card each.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { REFERENCES } from '../data/references.js';
+
+const B = import.meta.env.BASE_URL;
+const books = REFERENCES.filter((r) => !r.kind.startsWith('Repo'));
+const repos = REFERENCES.filter((r) => r.kind.startsWith('Repo'));
+---
+
+<BaseLayout
+  title="Nguồn tham khảo | System Design Hub"
+  description="Sách và nguồn mà khoá học này dựa trên: System Design Interview (Alex Xu), 60 Days of System Design, và System Design 101 của ByteByteGo."
+  active="references"
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={`${B}/`}>Trang chủ</a>
+        <span aria-hidden="true">/</span>
+        <span>Nguồn tham khảo</span>
+      </nav>
+      <h1 class="page-title">Nguồn tham khảo</h1>
+      <p class="page-lead">
+        Nội dung của site được tổng hợp và viết lại từ {REFERENCES.length} nguồn dưới đây. Để tôn trọng
+        bản quyền tác giả, toàn bộ liên kết đều dẫn trực tiếp tới trang phát hành chính thức.
+      </p>
+      <div class="chip-row mt-4">
+        <span class="chip chip-yellow">{REFERENCES.length} nguồn</span>
+        <span class="chip">{books.length} sách / ebook</span>
+        <span class="chip">{repos.length} repo GitHub</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        {REFERENCES.map((r) => {
+          const isRepo = r.kind.startsWith('Repo');
+          return (
+            <article class="card ref-card">
+              <div class="ref-head">
+                <div class="card-ico bg-blue">{isRepo ? '{}' : '↗'}</div>
+                <span class="chip chip-mono">{r.kind}</span>
+              </div>
+
+              <h2 class="card-title">{r.title}</h2>
+              <p class="ref-author">{r.author}</p>
+
+              <p class="card-text">{r.desc}</p>
+
+              <p class="ref-why">{r.why}</p>
+
+              <div class="ref-actions">
+                <a class="btn btn-sm btn-primary" href={r.external ?? '#'} target="_blank" rel="noopener noreferrer">
+                  <Icon name={isRepo ? 'git' : 'arrow'} size={14} />{' '}
+                  {isRepo ? 'Mở trên GitHub' : 'Xem tài liệu gốc'}
+                </a>
+              </div>
+
+              <p class="ref-note">
+                {r.externalLabel} · <span class="ref-official">(Nguồn chính thức)</span>
+              </p>
+            </article>
+          );
+        })}
+      </div>
+
+      <div class="callout callout-note mt-8">
+        <div class="callout-ico">i</div>
+        <div class="callout-body">
+          <div class="callout-title">Cách dùng phần này</div>
+          <p>
+            Đọc một nguồn song song với module tương ứng, đừng đọc hết trước rồi mới vào site: sách
+            cho bạn đề bài, site cho bạn cơ chế và trade-off. Với mỗi chương, ghi lại ba dòng — ý
+            chính, điều áp dụng được, điều còn chưa hiểu (cách ghi chép này nằm ở
+            <a href={`${B}/modules/7/resources`}>mục 7.6</a>).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
